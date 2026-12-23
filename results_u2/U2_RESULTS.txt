@@ -1,0 +1,32 @@
+### P1 enforcement ordering (H-P1)
+  nftlib  fwd_after_return=0/100 (95% CI 0-3.6%) monotone=100/100 cutover_ms med=0.883 IQR[0.764,1.104]
+  nftcli  fwd_after_return=0/100 (95% CI 0-3.6%) monotone=100/100 cutover_ms med=4.372 IQR[4.016,4.815]
+  ipt     fwd_after_return=0/100 (95% CI 0-3.6%) monotone=100/100 cutover_ms med=2.096 IQR[1.946,2.335]
+  ipset   fwd_after_return=0/100 (95% CI 0-3.6%) monotone=100/100 cutover_ms med=2.051 IQR[1.934,2.240]
+  tc      fwd_after_return=0/100 (95% CI 0-3.6%) monotone=100/100 cutover_ms med=0.120 IQR[0.093,0.190]
+  xdp     fwd_after_return=0/100 (95% CI 0-3.6%) monotone=100/100 cutover_ms med=0.138 IQR[0.111,0.210]
+### P2 update-call latency median (ms) by size (H-P2 differential scaling)
+### P2c concurrency (1 vs 32)
+### P3 UDP retention (H-P3)
+### A1 flush-race retention (secondary)
+  ipt  drop_flush   100pps retained=0/50 (Wilson 0-7%)
+  ipt  drop_flush  1000pps retained=0/50 (Wilson 0-7%)
+  ipt  drop_flush 10000pps retained=0/50 (Wilson 0-7%)
+  ipt  flush        100pps retained=0/50 (Wilson 0-7%)
+  ipt  flush       1000pps retained=0/50 (Wilson 0-7%)
+  ipt  flush      10000pps retained=5/50 (Wilson 4-21%)
+  ipt  none         100pps retained=50/50 (Wilson 93-100%)
+  ipt  none        1000pps retained=50/50 (Wilson 93-100%)
+  ipt  none       10000pps retained=50/50 (Wilson 93-100%)
+  nft  drop_flush   100pps retained=0/50 (Wilson 0-7%)
+  nft  drop_flush  1000pps retained=0/50 (Wilson 0-7%)
+  nft  drop_flush 10000pps retained=0/50 (Wilson 0-7%)
+  nft  flush        100pps retained=0/50 (Wilson 0-7%)
+  nft  flush       1000pps retained=2/50 (Wilson 1-13%)
+  nft  flush      10000pps retained=9/50 (Wilson 10-31%)
+  nft  none         100pps retained=50/50 (Wilson 93-100%)
+  nft  none        1000pps retained=50/50 (Wilson 93-100%)
+  nft  none       10000pps retained=50/50 (Wilson 93-100%)
+### A1k keep-alive retention
+  nft  retained=20/20 (Wilson 84-100%)
+  ipt  retained=20/20 (Wilson 84-100%)
